@@ -1,0 +1,2106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Programming Study Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            page-break-inside: avoid;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .info-box {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 5px solid;
+        }
+        
+        .info-box.yellow {
+            background: #fffbeb;
+            border-color: #f59e0b;
+        }
+        
+        .info-box.blue {
+            background: #eff6ff;
+            border-color: #3b82f6;
+        }
+        
+        .info-box.green {
+            background: #f0fdf4;
+            border-color: #10b981;
+        }
+        
+        .info-box.purple {
+            background: #faf5ff;
+            border-color: #a855f7;
+        }
+        +
+        .info-box.red {
+            background: #fef2f2;
+            border-color: #ef4444;
+        }
+        
+        pre {
+            background: #1e293b;
+            color: #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.9em;
+        }
+        
+        code {
+            font-family: 'Courier New', monospace;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: #f9fafb;
+        }
+        
+        .toc {
+            background: #f9fafb;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        
+        .toc h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        .toc ul {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .toc li {
+            padding: 8px 0;
+        }
+        
+        .toc a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        .index-visual {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            font-family: monospace;
+        }
+        
+        .index-box {
+            border: 2px solid #667eea;
+            padding: 10px;
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        .index-num {
+            color: #3b82f6;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        @media print {
+            .container {
+                box-shadow: none;
+            }
+            
+            header {
+                background: #667eea;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 Python Programming Study Guide</h1>
+            <p>Complete Material for Functions, Recursion, and Data Structures</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Prepare for your exam and master OOPS concepts!</p>
+        </header>
+        
+        <div class="content">
+            <!-- Table of Contents -->
+            <div class="toc">
+                <h2>📑 Table of Contents</h2>
+                <ul>
+                    <li><a href="#unit3">Unit III: Functions and Recursion</a></li>
+                    <li><a href="#functions">1. Function Basics</a></li>
+                    <li><a href="#parameters">2. Parameters and Arguments</a></li>
+                    <li><a href="#types">3. Type Conversion and Coercion</a></li>
+                    <li><a href="#math">4. Math Functions</a></li>
+                    <li><a href="#recursion">5. Recursion</a></li>
+                    <li><a href="#unit4">Unit IV: Data Structures</a></li>
+                    <li><a href="#strings">6. Strings</a></li>
+                    <li><a href="#lists">7. Lists</a></li>
+                    <li><a href="#tuples">8. Tuples</a></li>
+                    <li><a href="#dictionaries">9. Dictionaries</a></li>
+                    <li><a href="#practice">10. Practice Problems</a></li>
+                    <li><a href="#exam">11. Exam Tips</a></li>
+                </ul>
+            </div>
+
+            <!-- UNIT III -->
+            <div class="section" id="unit3">
+                <h2>Unit III: Functions and Recursion</h2>
+                
+                <div class="info-box yellow">
+                    <h3 style="margin-top: 0;">💡 What You'll Learn</h3>
+                    <ul>
+                        <li>How to create and use functions</li>
+                        <li>Working with different data types</li>
+                        <li>Using Python's math functions</li>
+                        <li>Understanding recursion (functions calling themselves)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Functions Basics -->
+            <div class="section" id="functions">
+                <h2>1. Functions - The Building Blocks</h2>
+                
+                <div class="info-box yellow">
+                    <h3 style="margin-top: 0; font-size: 1.8em;">🔧 What is a Function? (VERY IMPORTANT!)</h3>
+                    <p style="font-size: 1.2em; margin-bottom: 20px;"><strong>Simple Definition:</strong> A function is a <span class="highlight">reusable piece of code</span> that does a specific job. Instead of writing the same code again and again, you write it once in a function and use it whenever you need it!</p>
+                    
+                    <h4>Real Life Example 1: Coffee Machine ☕</h4>
+                    <p>Imagine a coffee machine at your home:</p>
+                    <ul>
+                        <li><strong>Input:</strong> You press a button and select "Cappuccino"</li>
+                        <li><strong>Processing:</strong> The machine grinds beans, heats water, froths milk (you don't see this!)</li>
+                        <li><strong>Output:</strong> You get a hot cappuccino!</li>
+                    </ul>
+                    <p>Every time you want coffee, you just press the button. You don't need to know HOW the machine makes coffee - you just use it!</p>
+                    
+                    <h4>Real Life Example 2: ATM Machine 🏧</h4>
+                    <p>When you withdraw money from ATM:</p>
+                    <ul>
+                        <li><strong>Input:</strong> You enter your PIN and amount ($100)</li>
+                        <li><strong>Processing:</strong> ATM checks your balance, counts money, updates records</li>
+                        <li><strong>Output:</strong> You get $100 cash!</li>
+                    </ul>
+                    <p>You use the ATM function "withdraw_money" without knowing the complex code inside!</p>
+                    
+                    <h4>Real Life Example 3: Calculator 🧮</h4>
+                    <p>When you use a calculator to add numbers:</p>
+                    <ul>
+                        <li><strong>Input:</strong> You type 5 + 3</li>
+                        <li><strong>Processing:</strong> Calculator does addition</li>
+                        <li><strong>Output:</strong> Shows 8</li>
+                    </ul>
+                    <p>The "add" function is used many times for different numbers!</p>
+                    
+                    <div style="background: #fff; padding: 15px; margin-top: 20px; border-radius: 5px;">
+                        <p style="font-size: 1.1em;"><strong>Why Use Functions?</strong></p>
+                        <ol>
+                            <li><strong>Reusability:</strong> Write once, use many times</li>
+                            <li><strong>Organization:</strong> Keep code neat and clean</li>
+                            <li><strong>Easy to Fix:</strong> If there's a bug, fix it in one place</li>
+                            <li><strong>Easy to Understand:</strong> Break big problems into small pieces</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <h3>Function Structure (The Recipe)</h3>
+                <pre><code>def function_name(parameters):
+    """Documentation string - what does this function do?"""
+    # Code block - the actual work
+    return result  # Send back the answer</code></pre>
+                
+                <div style="background: #e0f2fe; padding: 20px; margin: 20px 0; border-radius: 8px;">
+                    <h4>Understanding Each Part:</h4>
+                    <ul>
+                        <li><strong>def</strong> - Keyword that means "I'm defining a function"</li>
+                        <li><strong>function_name</strong> - Give it a meaningful name (like "make_pizza" not "func1")</li>
+                        <li><strong>parameters</strong> - The inputs (ingredients for your recipe)</li>
+                        <li><strong>Colon (:)</strong> - MUST have this at the end!</li>
+                        <li><strong>Indentation</strong> - Everything inside MUST be indented (4 spaces)</li>
+                        <li><strong>return</strong> - Sends back the result (optional, but usually needed)</li>
+                    </ul>
+                </div>
+                
+                <h3>Example 1: Simple Function (No Input, No Output)</h3>
+                <div class="info-box blue">
+                    <p><strong>Real Life:</strong> Like a doorbell - you press it, it rings. Simple!</p>
+                </div>
+                <pre><code># Define the function
+def greet():
+    print("Hello, Welcome to Python!")
+    print("Let's learn together!")
+
+# Call the function (use it)
+greet()
+
+# Output:
+# Hello, Welcome to Python!
+# Let's learn together!
+
+# Call it again - reusability!
+greet()
+# Same output again!</code></pre>
+                
+                <h3>Example 2: Function with Input (Parameters)</h3>
+                <div class="info-box blue">
+                    <p><strong>Real Life:</strong> Like calling someone by name - you say "Hello [Name]!"</p>
+                </div>
+                <pre><code>def greet_person(name):
+    print(f"Hello, {name}!")
+    print(f"Welcome to our program, {name}!")
+
+# Use with different names
+greet_person("Alice")  
+# Output: 
+# Hello, Alice!
+# Welcome to our program, Alice!
+
+greet_person("Bob")    
+# Output:
+# Hello, Bob!
+# Welcome to our program, Bob!
+
+greet_person("Charlie")
+# Output:
+# Hello, Charlie!
+# Welcome to our program, Charlie!
+
+# Same function, different inputs!</code></pre>
+                
+                <h3>Example 3: Function with Return Value (Gives Back Something)</h3>
+                <div class="info-box blue">
+                    <p><strong>Real Life:</strong> Like a fruit juice machine - you put fruits in, it gives back juice!</p>
+                </div>
+                <pre><code>def add_numbers(a, b):
+    """This function adds two numbers and returns the result"""
+    result = a + b
+    return result  # Send back the answer
+
+# Using the function
+sum1 = add_numbers(5, 3)
+print(f"5 + 3 = {sum1}")  # Output: 5 + 3 = 8
+
+sum2 = add_numbers(10, 20)
+print(f"10 + 20 = {sum2}")  # Output: 10 + 20 = 30
+
+sum3 = add_numbers(100, 250)
+print(f"100 + 250 = {sum3}")  # Output: 100 + 250 = 350
+
+# We can use the result in calculations!
+total = add_numbers(5, 3) + add_numbers(10, 2)
+print(f"Total: {total}")  # Output: Total: 20</code></pre>
+                
+                <h3>Example 4: Real-World Function - Restaurant Order</h3>
+                <pre><code>def calculate_bill(food_items, quantity, tip_percentage):
+    """Calculate restaurant bill with tip"""
+    
+    # Item prices
+    prices = {
+        "pizza": 12,
+        "burger": 8,
+        "pasta": 10,
+        "salad": 6
+    }
+    
+    # Calculate subtotal
+    subtotal = prices[food_items] * quantity
+    
+    # Calculate tip
+    tip = subtotal * (tip_percentage / 100)
+    
+    # Calculate total
+    total = subtotal + tip
+    
+    # Print receipt
+    print(f"Item: {food_items}")
+    print(f"Quantity: {quantity}")
+    print(f"Subtotal: ${subtotal}")
+    print(f"Tip ({tip_percentage}%): ${tip:.2f}")
+    print(f"Total: ${total:.2f}")
+    print("-" * 30)
+    
+    return total
+
+# Use the function
+bill1 = calculate_bill("pizza", 2, 15)
+# Output:
+# Item: pizza
+# Quantity: 2
+# Subtotal: $24
+# Tip (15%): $3.60
+# Total: $27.60
+
+bill2 = calculate_bill("burger", 3, 20)
+# Output:
+# Item: burger
+# Quantity: 3
+# Subtotal: $24
+# Tip (20%): $4.80
+# Total: $28.80</code></pre>
+                
+                <h3>Example 5: Function Without Return (Just Does Work)</h3>
+                <div class="info-box blue">
+                    <p><strong>Real Life:</strong> Like turning on a light - it does something but doesn't give you anything back</p>
+                </div>
+                <pre><code>def draw_box(size):
+    """Draw a box using asterisks"""
+    for i in range(size):
+        print("*" * size)
+
+draw_box(5)
+# Output:
+# *****
+# *****
+# *****
+# *****
+# *****
+
+draw_box(3)
+# Output:
+# ***
+# ***
+# ***</code></pre>
+                
+                <h3>Example 6: Multiple Parameters</h3>
+                <pre><code>def student_info(name, age, grade, school):
+    """Display student information"""
+    print("=" * 40)
+    print("STUDENT INFORMATION CARD")
+    print("=" * 40)
+    print(f"Name: {name}")
+    print(f"Age: {age} years old")
+    print(f"Grade: {grade}")
+    print(f"School: {school}")
+    print("=" * 40)
+
+# Using the function
+student_info("Raj Kumar", 16, "11th", "DAV Public School")
+# Output:
+# ========================================
+# STUDENT INFORMATION CARD
+# ========================================
+# Name: Raj Kumar
+# Age: 16 years old
+# Grade: 11th
+# School: DAV Public School
+# ========================================
+
+student_info("Priya Singh", 15, "10th", "Modern School")
+# Another student's info printed</code></pre>
+                
+                <h3>Example 7: Temperature Converter (Practical Use!)</h3>
+                <div class="info-box blue">
+                    <p><strong>Real Life:</strong> Like when you check weather - sometimes it's in Celsius, sometimes in Fahrenheit. This function converts between them!</p>
+                </div>
+                <pre><code>def celsius_to_fahrenheit(celsius):
+    """Convert Celsius to Fahrenheit
+    
+    Formula: F = (C × 9/5) + 32
+    Real Life: India uses Celsius, USA uses Fahrenheit
+    """
+    fahrenheit = (celsius * 9/5) + 32
+    return fahrenheit
+
+def fahrenheit_to_celsius(fahrenheit):
+    """Convert Fahrenheit to Celsius
+    
+    Formula: C = (F - 32) × 5/9
+    """
+    celsius = (fahrenheit - 32) * 5/9
+    return celsius
+
+# Examples
+temp_c = 37  # Normal body temperature in Celsius
+temp_f = celsius_to_fahrenheit(temp_c)
+print(f"{temp_c}°C = {temp_f}°F")  # 37°C = 98.6°F
+
+delhi_summer = 45  # Hot summer day in Delhi
+print(f"{delhi_summer}°C = {celsius_to_fahrenheit(delhi_summer)}°F")
+# 45°C = 113.0°F
+
+mumbai_winter = 20  # Pleasant winter in Mumbai
+print(f"{mumbai_winter}°C = {celsius_to_fahrenheit(mumbai_winter)}°F")
+# 20°C = 68.0°F</code></pre>
+                
+                <h3>Example 8: Simple Calculator (All Operations)</h3>
+                <div class="info-box blue">
+                    <p><strong>Real Life:</strong> Like a pocket calculator - one tool, many operations!</p>
+                </div>
+                <pre><code>def calculator(num1, num2, operation):
+    """A simple calculator function
+    
+    Parameters:
+    - num1: First number
+    - num2: Second number  
+    - operation: What to do ('+', '-', '*', '/')
+    """
+    
+    if operation == '+':
+        result = num1 + num2
+        print(f"{num1} + {num2} = {result}")
+    
+    elif operation == '-':
+        result = num1 - num2
+        print(f"{num1} - {num2} = {result}")
+    
+    elif operation == '*':
+        result = num1 * num2
+        print(f"{num1} × {num2} = {result}")
+    
+    elif operation == '/':
+        if num2 != 0:
+            result = num1 / num2
+            print(f"{num1} ÷ {num2} = {result}")
+        else:
+            print("Error! Cannot divide by zero")
+    
+    else:
+        print("Invalid operation!")
+    
+    return result
+
+# Using the calculator
+calculator(10, 5, '+')   # 10 + 5 = 15
+calculator(10, 5, '-')   # 10 - 5 = 5
+calculator(10, 5, '*')   # 10 × 5 = 50
+calculator(10, 5, '/')   # 10 ÷ 5 = 2.0
+calculator(10, 0, '/')   # Error! Cannot divide by zero</code></pre>
+                
+                <h3>Example 9: Check If Number is Even or Odd</h3>
+                <div class="info-box blue">
+                    <p><strong>Real Life:</strong> Like dividing chocolates between 2 friends - if there's a leftover, it's odd!</p>
+                </div>
+                <pre><code>def check_even_odd(number):
+    """Check if a number is even or odd
+    
+    Logic: 
+    - Even numbers divide perfectly by 2 (no remainder)
+    - Odd numbers have remainder 1 when divided by 2
+    
+    Real Life Example:
+    - 4 chocolates ÷ 2 friends = 2 each (EVEN)
+    - 5 chocolates ÷ 2 friends = 2 each + 1 leftover (ODD)
+    """
+    
+    if number % 2 == 0:  # % gives remainder
+        return f"{number} is EVEN"
+    else:
+        return f"{number} is ODD"
+
+# Testing
+print(check_even_odd(10))  # 10 is EVEN
+print(check_even_odd(7))   # 7 is ODD
+print(check_even_odd(0))   # 0 is EVEN
+print(check_even_odd(99))  # 99 is ODD</code></pre>
+                
+                <h3>Example 10: Area Calculator (Different Shapes)</h3>
+                <div class="info-box blue">
+                    <p><strong>Real Life:</strong> Like measuring how much paint you need for different room shapes!</p>
+                </div>
+                <pre><code>import math
+
+def area_of_circle(radius):
+    """Calculate area of circle
+    Formula: π × r²
+    Real Life: Pizza, coins, wheels
+    """
+    area = math.pi * radius * radius
+    return area
+
+def area_of_rectangle(length, width):
+    """Calculate area of rectangle
+    Formula: length × width
+    Real Life: Room floor, book, phone screen
+    """
+    area = length * width
+    return area
+
+def area_of_triangle(base, height):
+    """Calculate area of triangle
+    Formula: (base × height) / 2
+    Real Life: Roof shape, road signs
+    """
+    area = (base * height) / 2
+    return area
+
+# Examples
+print(f"Circle (radius=5): {area_of_circle(5):.2f} sq units")
+# Circle (radius=5): 78.54 sq units
+
+print(f"Rectangle (10×6): {area_of_rectangle(10, 6)} sq units")
+# Rectangle (10×6): 60 sq units
+
+print(f"Triangle (base=8, height=5): {area_of_triangle(8, 5)} sq units")
+# Triangle (base=8, height=5): 20.0 sq units</code></pre>
+                
+                <h3>Example 11: Discount Calculator for Shopping</h3>
+                <div class="info-box blue">
+                    <p><strong>Real Life:</strong> Like sale in Big Bazaar - "50% OFF!" How much do you pay?</p>
+                </div>
+                <pre><code>def calculate_discount(original_price, discount_percent):
+    """Calculate final price after discount
+    
+    Real Life Example:
+    - Shirt costs ₹1000
+    - 30% discount
+    - You save ₹300
+    - You pay ₹700
+    """
+    
+    # Calculate discount amount
+    discount_amount = original_price * (discount_percent / 100)
+    
+    # Calculate final price
+    final_price = original_price - discount_amount
+    
+    # Show details
+    print("=" * 50)
+    print("💰 DISCOUNT CALCULATOR")
+    print("=" * 50)
+    print(f"Original Price:    ₹{original_price}")
+    print(f"Discount:          {discount_percent}%")
+    print(f"You Save:          ₹{discount_amount}")
+    print(f"Final Price:       ₹{final_price}")
+    print("=" * 50)
+    
+    return final_price
+
+# Shopping examples
+calculate_discount(1000, 30)  # Shirt with 30% off
+# Output:
+# ==================================================
+# 💰 DISCOUNT CALCULATOR
+# ==================================================
+# Original Price:    ₹1000
+# Discount:          30%
+# You Save:          ₹300
+# Final Price:       ₹700
+# ==================================================
+
+calculate_discount(2500, 50)  # Jeans with 50% off
+calculate_discount(500, 20)   # Book with 20% off</code></pre>
+                
+                <h3>Example 12: Grade Calculator (School Marks)</h3>
+                <div class="info-box blue">
+                    <p><strong>Real Life:</strong> Converting your marks to letter grades like your report card!</p>
+                </div>
+                <pre><code>def calculate_grade(marks):
+    """Convert marks to grade
+    
+    Grading System:
+    90-100: A+ (Excellent!)
+    80-89:  A  (Very Good)
+    70-79:  B  (Good)
+    60-69:  C  (Average)
+    50-59:  D  (Pass)
+    Below 50: F (Fail)
+    """
+    
+    if marks >= 90:
+        grade = "A+"
+        remark = "Excellent! Keep it up! 🌟"
+    elif marks >= 80:
+        grade = "A"
+        remark = "Very Good! Well done! 👏"
+    elif marks >= 70:
+        grade = "B"
+        remark = "Good! Keep working hard! 💪"
+    elif marks >= 60:
+        grade = "C"
+        remark = "Average. You can do better! 📚"
+    elif marks >= 50:
+        grade = "D"
+        remark = "Pass. Need improvement! ⚠️"
+    else:
+        grade = "F"
+        remark = "Failed. Study harder! 📖"
+    
+    print(f"Marks: {marks}/100")
+    print(f"Grade: {grade}")
+    print(f"Remark: {remark}")
+    print("-" * 40)
+    
+    return grade
+
+# Test with different marks
+calculate_grade(95)  # A+ Excellent
+calculate_grade(82)  # A Very Good
+calculate_grade(67)  # C Average
+calculate_grade(45)  # F Failed</code></pre>
+
+                <div style="background: #dbeafe; padding: 20px; margin: 30px 0; border-radius: 10px; border-left: 5px solid #3b82f6;">
+                    <h3 style="color: #1e40af; margin-top: 0;">🎯 UNDERSTANDING EVERY DETAIL IN CODE:</h3>
+                    
+                    <h4>Let's break down EVERYTHING in this simple function:</h4>
+                    <pre><code>def greet_user(name):
+    """This is a greeting function"""
+    message = f"Hello, {name}!"
+    print(message.upper())
+    return message</code></pre>
+                    
+                    <div style="background: white; padding: 15px; margin: 15px 0; border-radius: 5px;">
+                        <p><strong>Line by Line Explanation:</strong></p>
+                        
+                        <p><code><strong>def</strong></code> = "define" → This keyword tells Python "I'm creating a function"</p>
+                        
+                        <p><code><strong>greet_user</strong></code> = Function name → Should describe what it does</p>
+                        
+                        <p><code><strong>(name)</strong></code> = Parameter → Empty box waiting for a value</p>
+                        
+                        <p><code><strong>:</strong></code> = Colon → MUST have this! Says "function body starts below"</p>
+                        
+                        <p><code><strong>"""..."""</strong></code> = Docstring → Explains what function does (optional but good practice)</p>
+                        
+                        <p><code><strong>message =</strong></code> = Variable → Store the greeting text</p>
+                        
+                        <p><code><strong>f"..."</strong></code> = f-string → Special string that can include variables using {}</p>
+                        
+                        <p><code><strong>{name}</strong></code> = Variable insertion → Puts the value of 'name' here</p>
+                        
+                        <p><code><strong>.upper()</strong></code> = String method → Converts text to UPPERCASE</p>
+                        <p style="margin-left: 30px; background: #fef3c7; padding: 10px; border-radius: 5px;">
+                            <strong>What .upper() does:</strong><br>
+                            "hello" → "HELLO"<br>
+                            "Python" → "PYTHON"<br>
+                            "raj kumar" → "RAJ KUMAR"<br>
+                            <strong>Why use it?</strong> To make text stand out, look important, or match a format
+                        </p>
+                        
+                        <p><code><strong>print()</strong></code> = Display → Shows text on screen</p>
+                        
+                        <p><code><strong>return</strong></code> = Send back → Gives the value back to whoever called the function</p>
+                    </div>
+                    
+                    <h4>When you call: <code>greet_user("Raj")</code></h4>
+                    <pre><code>Step 1: name = "Raj" (parameter gets the value)
+Step 2: message = "Hello, Raj!" (f-string creates this)
+Step 3: print displays "HELLO, RAJ!" (.upper() made it capitals)
+Step 4: function returns "Hello, Raj!" (original, not uppercase)</code></pre>
+                </div>
+                
+                <div class="info-box blue">
+                    <strong>Key Point:</strong> <code>return</code> sends a value back to where the function was called.
+                </div>
+            </div>
+
+            <!-- Parameters -->
+            <div class="section" id="parameters">
+                <h2>2. Parameters and Arguments</h2>
+                
+                <div class="info-box yellow">
+                    <h3 style="margin-top: 0;">📥 Simple Explanation</h3>
+                    <ul>
+                        <li><span class="highlight">Parameters</span> = Placeholders in function definition (like empty boxes)</li>
+                        <li><span class="highlight">Arguments</span> = Actual values you pass when calling (filling those boxes)</li>
+                    </ul>
+                </div>
+                
+                <h3>1. Positional Arguments</h3>
+                <pre><code>def introduce(name, age, city):
+    print(f"{name}, {age}, from {city}")
+
+introduce("Alice", 25, "NYC")
+# Output: Alice, 25, from NYC
+# Order matters!</code></pre>
+                
+                <h3>2. Keyword Arguments</h3>
+                <pre><code>introduce(city="LA", name="Bob", age=30)
+# Output: Bob, 30, from LA
+# Order doesn't matter!</code></pre>
+                
+                <h3>3. Default Parameters</h3>
+                <pre><code>def greet(name="Guest"):
+    print(f"Hello, {name}!")
+
+greet()          # Hello, Guest!
+greet("Charlie") # Hello, Charlie!</code></pre>
+                
+                <h3>4. Mixed Arguments</h3>
+                <pre><code>def order_food(item, quantity=1, size="M"):
+    print(f"{quantity} {size} {item}")
+
+order_food("Pizza")              # 1 M Pizza
+order_food("Burger", 2, "L")     # 2 L Burger</code></pre>
+                
+                <div class="info-box red">
+                    <h3 style="margin-top: 0;">⚠️ Common Mistake</h3>
+                    <pre><code># WRONG - default params must come after non-default
+def wrong(name="Guest", age):  # SyntaxError!
+    pass
+
+# CORRECT
+def correct(age, name="Guest"):
+    pass</code></pre>
+                </div>
+            </div>
+
+            <!-- Type Conversion -->
+            <div class="section" id="types">
+                <h2>3. Type Conversion and Coercion</h2>
+                
+                <div class="info-box yellow">
+                    <h3 style="margin-top: 0;">🔄 Real Life Analogy</h3>
+                    <p>Imagine you have:</p>
+                    <ul>
+                        <li>A <strong>number</strong> written on paper (string): "100"</li>
+                        <li>An actual <strong>number</strong> you can do math with (int): 100</li>
+                    </ul>
+                    <p>Type conversion is like converting that paper into a real number!</p>
+                </div>
+                
+                <h3>Type Conversion (Explicit - You Control It)</h3>
+                <pre><code># String to Integer
+age_text = "25"
+age_number = int(age_text)
+print(age_number + 5)  # 30
+
+# String to Float
+price = "19.99"
+price_float = float(price)
+print(price_float * 2)  # 39.98
+
+# Integer to String
+score = 100
+score_text = str(score)
+print("Score: " + score_text)  # Score: 100
+
+# Float to Integer (loses decimal part!)
+money = 45.99
+rounded = int(money)
+print(rounded)  # 45 (not 46!)</code></pre>
+                
+                <h3>Type Coercion (Implicit - Python Does It)</h3>
+                <pre><code># Integer + Float = Float (automatic!)
+x = 5        # int
+y = 2.5      # float
+result = x + y
+print(result)       # 7.5
+print(type(result)) # &lt;class 'float'&gt;
+
+# Python automatically converted 5 to 5.0</code></pre>
+                
+                <h3>Practical Example: Calculator</h3>
+                <pre><code>def simple_calculator():
+    # User inputs are always strings!
+    num1 = input("Enter first number: ")
+    num2 = input("Enter second number: ")
+    
+    # Convert to numbers
+    n1 = float(num1)
+    n2 = float(num2)
+    
+    # Now we can do math
+    print(f"Sum: {n1 + n2}")
+    print(f"Product: {n1 * n2}")
+
+# Without conversion: "5" + "3" = "53" (string!)
+# With conversion: 5 + 3 = 8 (math!)</code></pre>
+                
+                <div class="info-box red">
+                    <h3 style="margin-top: 0;">⚠️ Watch Out For These Errors</h3>
+                    <pre><code># Can't convert non-numeric strings
+int("hello")  # ValueError!
+
+# Can't concatenate string and number
+"Age: " + 25  # TypeError!
+# Fix: "Age: " + str(25)
+
+# Division creates float even with integers
+10 / 2  # 5.0 (not 5)
+10 // 2 # 5 (integer division)</code></pre>
+                </div>
+            </div>
+
+            <!-- Math Functions -->
+            <div class="section" id="math">
+                <h2>4. Math Functions</h2>
+                
+                <div class="info-box yellow">
+                    <p><strong>Think of it like a calculator:</strong> Python has a built-in math toolbox with special functions for advanced calculations!</p>
+                </div>
+                
+                <h3>Common Math Functions</h3>
+                <pre><code>import math  # First, import the math toolbox!
+
+# Square root
+print(math.sqrt(16))      # 4.0
+print(math.sqrt(25))      # 5.0
+
+# Power
+print(math.pow(2, 3))     # 8.0 (2³)
+print(math.pow(5, 2))     # 25.0 (5²)
+
+# Rounding
+print(math.floor(4.7))    # 4 (round down)
+print(math.ceil(4.2))     # 5 (round up)
+print(round(4.5))         # 4 (normal rounding)
+
+# Absolute value
+print(abs(-10))           # 10
+print(abs(7))             # 7
+
+# Constants
+print(math.pi)            # 3.141592653589793
+print(math.e)             # 2.718281828459045</code></pre>
+                
+                <h3>Trigonometry Functions</h3>
+                <pre><code>import math
+
+# Note: These use radians, not degrees!
+print(math.sin(math.pi/2))    # 1.0 (sin 90°)
+print(math.cos(0))            # 1.0 (cos 0°)
+print(math.tan(math.pi/4))    # 1.0 (tan 45°)
+
+# Convert degrees to radians
+angle_degrees = 90
+angle_radians = math.radians(angle_degrees)
+print(math.sin(angle_radians))  # 1.0</code></pre>
+                
+                <h3>Real-World Example: Circle Calculator</h3>
+                <pre><code>import math
+
+def circle_calculator(radius):
+    """Calculate area and circumference"""
+    area = math.pi * math.pow(radius, 2)
+    circumference = 2 * math.pi * radius
+    
+    print(f"Radius: {radius}")
+    print(f"Area: {area:.2f}")
+    print(f"Circumference: {circumference:.2f}")
+
+circle_calculator(5)
+# Radius: 5
+# Area: 78.54
+# Circumference: 31.42</code></pre>
+            </div>
+
+            <!-- Recursion -->
+            <div class="section" id="recursion">
+                <h2>5. Recursion - Functions Calling Themselves</h2>
+                
+                <div class="info-box yellow">
+                    <h3 style="margin-top: 0; font-size: 1.8em;">🔁 What is Recursion? (SUPER IMPORTANT!)</h3>
+                    
+                    <p style="font-size: 1.2em; margin-bottom: 20px;"><strong>Simple Definition:</strong> Recursion is when a <span class="highlight">function calls itself</span> to solve a problem. It's like looking in a mirror that reflects another mirror - you see yourself repeating!</p>
+                    
+                    <h4>Real Life Example 1: Russian Nesting Dolls (Matryoshka) 🪆</h4>
+                    <p>Imagine you have a Russian nesting doll:</p>
+                    <ol style="font-size: 1.1em;">
+                        <li>You open the <strong>BIG</strong> doll → find a <strong>medium</strong> doll inside</li>
+                        <li>You open the <strong>medium</strong> doll → find a <strong>small</strong> doll inside</li>
+                        <li>You open the <strong>small</strong> doll → find a <strong>tiny</strong> doll inside</li>
+                        <li>You open the <strong>tiny</strong> doll → it's solid! STOP! (<strong>BASE CASE</strong>)</li>
+                    </ol>
+                    <p style="background: #fff; padding: 10px; border-radius: 5px; margin-top: 10px;">The same action (opening a doll) repeats until you reach the smallest one. That's recursion!</p>
+                    
+                    <h4>Real Life Example 2: Looking for Keys in Drawers 🔑</h4>
+                    <p>Imagine you're searching for your keys in nested drawers:</p>
+                    <ol style="font-size: 1.1em;">
+                        <li>Open <strong>drawer 1</strong> → Found another drawer inside!</li>
+                        <li>Open that <strong>drawer 2</strong> → Found another drawer inside!</li>
+                        <li>Open that <strong>drawer 3</strong> → Found your keys! STOP!</li>
+                    </ol>
+                    <p style="background: #fff; padding: 10px; border-radius: 5px;">Each time you open a drawer (function), you might find another drawer (same function again) until you find keys (base case).</p>
+                    
+                    <h4>Real Life Example 3: Movie "Inception" 🎬</h4>
+                    <p>If you've seen Inception, you know about "dream within a dream":</p>
+                    <ul style="font-size: 1.1em;">
+                        <li>You're in a dream (Level 1)</li>
+                        <li>Inside that dream, you enter another dream (Level 2)</li>
+                        <li>Inside that dream, another dream (Level 3)</li>
+                        <li>Until you wake up! (Base case)</li>
+                    </ul>
+                    
+                    <h4>Real Life Example 4: Google Search "Did you mean..." 🔍</h4>
+                    <p>When you search on Google and make a typo:</p>
+                    <ol style="font-size: 1.1em;">
+                        <li>You search "Pythn" → Google suggests "Python"</li>
+                        <li>You click suggestion → Search again with "Python"</li>
+                        <li>This time correct results appear → STOP!</li>
+                    </ol>
+                    
+                    <div style="background: #fff; padding: 20px; margin-top: 20px; border-radius: 5px; border: 3px solid #f59e0b;">
+                        <p style="font-size: 1.2em; margin-bottom: 10px;"><strong>🎯 TWO CRUCIAL PARTS OF RECURSION:</strong></p>
+                        <ol style="font-size: 1.1em;">
+                            <li><strong>BASE CASE:</strong> The stopping condition (like the smallest doll). WITHOUT THIS, the function runs FOREVER!</li>
+                            <li><strong>RECURSIVE CASE:</strong> The function calls itself with a simpler/smaller problem.</li>
+                        </ol>
+                        <p style="margin-top: 15px; background: #fef3c7; padding: 10px; border-radius: 5px;">
+                            <strong>Remember:</strong> Each recursive call should get CLOSER to the base case, like going from drawer 1 → drawer 2 → drawer 3 → keys!
+                        </p>
+                    </div>
+                </div>
+                
+                <h3>Basic Structure (The Pattern)</h3>
+                <pre><code>def recursive_function(parameter):
+    # BASE CASE - When to STOP (MOST IMPORTANT!)
+    if condition:
+        return simple_value  # Stop here!
+    
+    # RECURSIVE CASE - Call yourself with smaller problem
+    return recursive_function(smaller_parameter)</code></pre>
+                
+                <h3>Example 1: Countdown (Simple & Clear!)</h3>
+                <div class="info-box blue">
+                    <p><strong>Real Life:</strong> Like a rocket launch countdown - 5, 4, 3, 2, 1, Blast off!</p>
+                </div>
+                <pre><code>def countdown(n):
+    # BASE CASE - When to stop?
+    if n == 0:
+        print("Blast off! 🚀")
+        return  # STOP HERE!
+    
+    # RECURSIVE CASE - Do something, then call yourself
+    print(n)
+    countdown(n - 1)  # Call with smaller number
+
+# Use it
+countdown(5)
+
+# Output:
+# 5
+# 4
+# 3
+# 2
+# 1
+# Blast off! 🚀
+
+# How it works (step by step):
+# countdown(5) → prints 5, calls countdown(4)
+# countdown(4) → prints 4, calls countdown(3)
+# countdown(3) → prints 3, calls countdown(2)
+# countdown(2) → prints 2, calls countdown(1)
+# countdown(1) → prints 1, calls countdown(0)
+# countdown(0) → prints "Blast off!", STOPS!</code></pre>
+                
+                <h3>Example 2: Sum of Numbers</h3>
+                <div class="info-box blue">
+                    <p><strong>Real Life:</strong> Like adding money in your piggy bank one coin at a time</p>
+                </div>
+                <pre><code>def sum_up_to(n):
+    """Add all numbers from 1 to n"""
+    # BASE CASE
+    if n == 1:
+        return 1  # Sum of 1 is just 1
+    
+    # RECURSIVE CASE
+    # sum_up_to(5) = 5 + sum_up_to(4)
+    # sum_up_to(4) = 4 + sum_up_to(3)
+    # And so on...
+    return n + sum_up_to(n - 1)
+
+result = sum_up_to(5)
+print(f"Sum of 1 to 5: {result}")  # Output: 15
+
+# How it calculates:
+# sum_up_to(5) = 5 + sum_up_to(4)
+#              = 5 + (4 + sum_up_to(3))
+#              = 5 + (4 + (3 + sum_up_to(2)))
+#              = 5 + (4 + (3 + (2 + sum_up_to(1))))
+#              = 5 + (4 + (3 + (2 + 1)))
+#              = 5 + (4 + (3 + 3))
+#              = 5 + (4 + 6)
+#              = 5 + 10
+#              = 15</code></pre>
+                
+                <h3>Example 2: Factorial (VERY COMMON IN EXAMS!)</h3>
+                <div class="info-box blue">
+                    <h4>What is Factorial? 🧮</h4>
+                    <p style="font-size: 1.1em;">Factorial means multiplying a number by all smaller positive numbers.</p>
+                    <ul style="font-size: 1.05em;">
+                        <li><strong>5!</strong> = 5 × 4 × 3 × 2 × 1 = <strong>120</strong></li>
+                        <li><strong>4!</strong> = 4 × 3 × 2 × 1 = <strong>24</strong></li>
+                        <li><strong>3!</strong> = 3 × 2 × 1 = <strong>6</strong></li>
+                        <li><strong>2!</strong> = 2 × 1 = <strong>2</strong></li>
+                        <li><strong>1!</strong> = <strong>1</strong> (BASE CASE!)</li>
+                    </ul>
+                    <p style="background: #fef3c7; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                        <strong>Pattern:</strong> 5! = 5 × (4!)<br>
+                        Notice how 5! contains 4! inside it? That's why recursion works!
+                    </p>
+                </div>
+                
+                <pre><code>def factorial(n):
+    """Calculate factorial of n"""
+    
+    # BASE CASE - When to stop?
+    if n == 0 or n == 1:
+        return 1  # 0! = 1 and 1! = 1
+    
+    # RECURSIVE CASE
+    return n * factorial(n - 1)
+
+# Test it
+print(f"5! = {factorial(5)}")   # Output: 5! = 120
+print(f"4! = {factorial(4)}")   # Output: 4! = 24
+print(f"3! = {factorial(3)}")   # Output: 3! = 6
+
+# How it works step by step:
+# factorial(5) = 5 × factorial(4)
+#              = 5 × (4 × factorial(3))
+#              = 5 × (4 × (3 × factorial(2)))
+#              = 5 × (4 × (3 × (2 × factorial(1))))
+#              = 5 × (4 × (3 × (2 × 1)))        ← BASE CASE!
+#              = 5 × (4 × (3 × 2))
+#              = 5 × (4 × 6)
+#              = 5 × 24
+#              = 120</code></pre>
+                
+                <h3>Example 3: Fibonacci Sequence (FAMOUS PATTERN!)</h3>
+                <div class="info-box blue">
+                    <h4>What is Fibonacci? 🌻</h4>
+                    <p style="font-size: 1.1em;">A sequence where each number is the sum of the previous two numbers.</p>
+                    <p style="font-size: 1.2em; font-weight: bold; text-align: center; background: #fff; padding: 10px; border-radius: 5px;">
+                        0, 1, 1, 2, 3, 5, 8, 13, 21, 34...
+                    </p>
+                    <ul style="font-size: 1.05em;">
+                        <li>0 + 1 = <strong>1</strong></li>
+                        <li>1 + 1 = <strong>2</strong></li>
+                        <li>1 + 2 = <strong>3</strong></li>
+                        <li>2 + 3 = <strong>5</strong></li>
+                        <li>3 + 5 = <strong>8</strong></li>
+                        <li>5 + 8 = <strong>13</strong></li>
+                    </ul>
+                    <p style="background: #fef3c7; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                        <strong>Real Life:</strong> This pattern appears in nature - sunflower seeds, pine cones, flower petals!
+                    </p>
+                </div>
+                
+                <pre><code>def fibonacci(n):
+    """Get the nth Fibonacci number"""
+    
+    # BASE CASES (TWO of them!)
+    if n == 0:
+        return 0
+    if n == 1:
+        return 1
+    
+    # RECURSIVE CASE
+    # Each number is sum of previous two
+    return fibonacci(n-1) + fibonacci(n-2)
+
+# Print first 10 Fibonacci numbers
+print("First 10 Fibonacci numbers:")
+for i in range(10):
+    print(f"F({i}) = {fibonacci(i)}")
+
+# Output:
+# F(0) = 0
+# F(1) = 1
+# F(2) = 1
+# F(3) = 2
+# F(4) = 3
+# F(5) = 5
+# F(6) = 8
+# F(7) = 13
+# F(8) = 21
+# F(9) = 34
+
+# How fibonacci(5) works:
+# fibonacci(5) = fibonacci(4) + fibonacci(3)
+# fibonacci(4) = fibonacci(3) + fibonacci(2)
+# fibonacci(3) = fibonacci(2) + fibonacci(1)
+# fibonacci(2) = fibonacci(1) + fibonacci(0)
+# fibonacci(1) = 1 ← BASE CASE
+# fibonacci(0) = 0 ← BASE CASE
+# Work backwards: 1+0=1, 1+1=2, 2+1=3, 3+2=5 ✓</code></pre>
+                
+                <h3>Example 4: Power (Exponent) Calculation</h3>
+                <div class="info-box blue">
+                    <p><strong>Real Life:</strong> Like stacking blocks - 2³ means 2 × 2 × 2</p>
+                </div>
+                <pre><code>def power(base, exponent):
+    """Calculate base^exponent using recursion"""
+    
+    # BASE CASE
+    if exponent == 0:
+        return 1  # Anything to power 0 is 1
+    
+    # RECURSIVE CASE
+    return base * power(base, exponent - 1)
+
+print(f"2^3 = {power(2, 3)}")   # Output: 2^3 = 8
+print(f"5^2 = {power(5, 2)}")   # Output: 5^2 = 25
+print(f"3^4 = {power(3, 4)}")   # Output: 3^4 = 81
+
+# How power(2, 3) works:
+# power(2, 3) = 2 × power(2, 2)
+#             = 2 × (2 × power(2, 1))
+#             = 2 × (2 × (2 × power(2, 0)))
+#             = 2 × (2 × (2 × 1))         ← BASE CASE
+#             = 2 × (2 × 2)
+#             = 2 × 4
+#             = 8</code></pre>
+                
+                <h3>Example 5: Sum of List Using Recursion</h3>
+                <pre><code>def sum_list(numbers):
+    """Add all numbers in a list recursively"""
+    
+    # BASE CASE - empty list
+    if len(numbers) == 0:
+        return 0
+    
+    # RECURSIVE CASE
+    # First element + sum of remaining elements
+    return numbers[0] + sum_list(numbers[1:])
+
+nums = [1, 2, 3, 4, 5]
+result = sum_list(nums)
+print(f"Sum of {nums} = {result}")  # Output: 15
+
+# How it works:
+# sum_list([1,2,3,4,5]) = 1 + sum_list([2,3,4,5])
+#                       = 1 + (2 + sum_list([3,4,5]))
+#                       = 1 + (2 + (3 + sum_list([4,5])))
+#                       = 1 + (2 + (3 + (4 + sum_list([5]))))
+#                       = 1 + (2 + (3 + (4 + (5 + sum_list([])))))
+#                       = 1 + (2 + (3 + (4 + (5 + 0))))  ← BASE CASE
+#                       = 1 + 2 + 3 + 4 + 5
+#                       = 15</code></pre>
+                
+                <div class="info-box red">
+                    <h3 style="margin-top: 0;">⚠️ Common Recursion Mistakes</h3>
+                    <pre><code># MISTAKE 1: No base case (infinite loop!)
+def bad_countdown(n):
+    print(n)
+    bad_countdown(n - 1)  # Never stops!
+
+# MISTAKE 2: Wrong base case
+def bad_factorial(n):
+    if n == 0:
+        return 0  # WRONG! Should be 1
+    return n * bad_factorial(n - 1)
+
+# MISTAKE 3: Not moving toward base case
+def bad_function(n):
+    if n == 0:
+        return 0
+    return bad_function(n)  # n never changes!</code></pre>
+                </div>
+                
+                <div class="info-box green">
+                    <h3 style="margin-top: 0;">💡 When to Use Recursion</h3>
+                    <ul>
+                        <li>Problems that can be broken into similar sub-problems</li>
+                        <li>Tree/graph structures (folders, family trees)</li>
+                        <li>Mathematical sequences (factorial, Fibonacci)</li>
+                        <li>Divide and conquer algorithms</li>
+                        <li>Backtracking problems (maze solving)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- UNIT IV -->
+            <div class="section" id="unit4">
+                <h2>Unit IV: Data Structures</h2>
+                
+                <div class="info-box yellow">
+                    <h3 style="margin-top: 0;">💡 What You'll Learn</h3>
+                    <ul>
+                        <li>Working with text (Strings)</li>
+                        <li>Storing multiple items (Lists)</li>
+                        <li>Immutable sequences (Tuples)</li>
+                        <li>Key-value storage (Dictionaries)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Strings -->
+            <div class="section" id="strings">
+                <h2>6. Strings - Working with Text</h2>
+                
+                <div class="info-box yellow">
+                    <h3 style="margin-top: 0;">📝 What is a String?</h3>
+                    <p>A string is like a <strong>necklace of characters</strong>. Each character (letter, number, symbol) is a bead on the necklace.</p>
+                    <p>String = "Hello" means: H-e-l-l-o (5 beads/characters)</p>
+                </div>
+                
+                <h3>Creating Strings</h3>
+                <pre><code># Single quotes
+name = 'Alice'
+
+# Double quotes
+message = "Hello World"
+
+# Triple quotes (for multiple lines)
+paragraph = """This is line 1
+This is line 2
+This is line 3"""
+
+# Empty string
+empty = ""</code></pre>
+                
+                <h3>String Indexing</h3>
+                <div class="index-visual">
+                    <div class="index-box">P<div class="index-num">0</div></div>
+                    <div class="index-box">y<div class="index-num">1</div></div>
+                    <div class="index-box">t<div class="index-num">2</div></div>
+                    <div class="index-box">h<div class="index-num">3</div></div>
+                    <div class="index-box">o<div class="index-num">4</div></div>
+                    <div class="index-box">n<div class="index-num">5</div></div>
+                </div>
+                
+                <pre><code>text = "Python"
+
+print(text[0])    # 'P' (first character)
+print(text[2])    # 't' (third character)
+print(text[-1])   # 'n' (last character)
+print(text[-2])   # 'o' (second from last)
+
+# Length of string
+print(len(text))  # 6</code></pre>
+                
+                <h3>String Slicing</h3>
+                <pre><code>text = "Programming"
+
+# Syntax: string[start:end:step]
+
+print(text[0:4])     # 'Prog' (index 0 to 3)
+print(text[4:])      # 'ramming' (index 4 to end)
+print(text[:4])      # 'Prog' (start to index 3)
+print(text[::2])     # 'Pormmn' (every 2nd char)
+print(text[::-1])    # 'gnimmargorP' (reverse!)
+
+# Real example: Get file extension
+filename = "document.pdf"
+extension = filename[-3:]
+print(extension)     # 'pdf'</code></pre>
+                
+                <h3>String Methods</h3>
+                <pre><code>text = "Hello World"
+
+# Case conversion
+print(text.upper())      # 'HELLO WORLD'
+print(text.lower())      # 'hello world'
+print(text.title())      # 'Hello World'
+
+# Finding
+print(text.find("World"))    # 6 (starting index)
+print(text.find("Python"))   # -1 (not found)
+print("World" in text)       # True
+
+# Replacing
+print(text.replace("World", "Python"))  # 'Hello Python'
+
+# Splitting
+words = text.split()         # ['Hello', 'World']
+print(words)
+
+# Joining
+joined = "-".join(words)     # 'Hello-World'
+print(joined)
+
+# Stripping whitespace
+messy = "  Hello  "
+print(messy.strip())         # 'Hello'</code></pre>
+                
+                <h3>String Traversal</h3>
+                <pre><code># Method 1: Using for loop
+word = "Python"
+for char in word:
+    print(char)
+# Output: P y t h o n (each on new line)
+
+# Method 2: Using index
+for i in range(len(word)):
+    print(f"Index {i}: {word[i]}")
+
+# Method 3: Using enumerate
+for index, char in enumerate(word):
+    print(f"Position {index} = {char}")</code></pre>
+                
+                <h3>Real Example: Password Validator</h3>
+                <pre><code>def validate_password(password):
+    """Check if password is strong enough"""
+    
+    if len(password) < 8:
+        return "Too short! Need 8+ characters"
+    
+    has_digit = False
+    has_upper = False
+    has_lower = False
+    
+    for char in password:
+        if char.isdigit():
+            has_digit = True
+        if char.isupper():
+            has_upper = True
+        if char.islower():
+            has_lower = True
+    
+    if has_digit and has_upper and has_lower:
+        return "Strong password! ✓"
+    else:
+        return "Needs uppercase, lowercase, and number"
+
+print(validate_password("hello"))      # Too short
+print(validate_password("HelloWorld")) # Needs number
+print(validate_password("Hello123"))   # Strong! ✓</code></pre>
+                
+                <div class="info-box red">
+                    <h3 style="margin-top: 0;">⚠️ Important: Strings are IMMUTABLE!</h3>
+                    <pre><code>text = "Hello"
+
+# This DOESN'T change the original string
+text.upper()
+print(text)  # Still "Hello"
+
+# You must save the result
+text = text.upper()
+print(text)  # Now "HELLO"
+
+# You CAN'T do this:
+text[0] = 'h'  # TypeError! Can't change strings</code></pre>
+                </div>
+            </div>
+
+            <!-- Lists -->
+            <div class="section" id="lists">
+                <h2>7. Lists - Storing Multiple Items</h2>
+                
+                <div class="info-box yellow">
+                    <h3 style="margin-top: 0;">📋 Real Life Example</h3>
+                    <p>A list is like a <strong>shopping cart</strong>:</p>
+                    <ul>
+                        <li>Can hold multiple items</li>
+                        <li>Items are in order (first item, second item, etc.)</li>
+                        <li>You can add, remove, or change items</li>
+                        <li>Can hold different types (milk, eggs, soap)</li>
+                    </ul>
+                </div>
+                
+                <h3>Creating Lists</h3>
+                <pre><code># Empty list
+empty = []
+
+# List of numbers
+numbers = [1, 2, 3, 4, 5]
+
+# List of strings
+fruits = ["apple", "banana", "cherry"]
+
+# Mixed types (not common but allowed)
+mixed = [1, "hello", 3.14, True]
+
+# List of lists (nested)
+matrix = [[1, 2, 3], [4, 5, 6]]</code></pre>
+                
+                <h3>Accessing Elements</h3>
+                <pre><code>numbers = [10, 20, 30, 40, 50]
+
+print(numbers[0])      # 10 (first element)
+print(numbers[2])      # 30 (third element)
+print(numbers[-1])     # 50 (last element)
+print(numbers[-2])     # 40 (second from last)
+
+# Length
+print(len(numbers))    # 5
+
+# Check membership
+print(30 in numbers)   # True
+print(100 in numbers)  # False</code></pre>
+                
+                <h3>Modifying Lists (Lists are MUTABLE!)</h3>
+                <pre><code>fruits = ["apple", "banana", "cherry"]
+
+# Change an element
+fruits[1] = "blueberry"
+print(fruits)  # ['apple', 'blueberry', 'cherry']
+
+# Add to end
+fruits.append("date")
+print(fruits)  # ['apple', 'blueberry', 'cherry', 'date']
+
+# Insert at position
+fruits.insert(1, "avocado")
+print(fruits)  # ['apple', 'avocado', 'blueberry', ...]
+
+# Remove by value
+fruits.remove("cherry")
+
+# Remove by index
+del fruits[0]
+
+# Remove and return last item
+last = fruits.pop()
+print(last)
+
+# Remove and return at index
+item = fruits.pop(1)
+
+# Clear all
+fruits.clear()  # []</code></pre>
+                
+                <h3>List Slicing</h3>
+                <pre><code>numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+print(numbers[2:5])    # [2, 3, 4]
+print(numbers[:4])     # [0, 1, 2, 3]
+print(numbers[5:])     # [5, 6, 7, 8, 9]
+print(numbers[::2])    # [0, 2, 4, 6, 8] (every 2nd)
+print(numbers[1::2])   # [1, 3, 5, 7, 9] (odd numbers)
+print(numbers[::-1])   # [9, 8, 7...0] (reverse)</code></pre>
+                
+                <h3>Looping Through Lists</h3>
+                <pre><code>fruits = ["apple", "banana", "cherry"]
+
+# Method 1: Direct iteration
+for fruit in fruits:
+    print(fruit)
+
+# Method 2: Using index
+for i in range(len(fruits)):
+    print(f"{i}: {fruits[i]}")
+
+# Method 3: Using enumerate (BEST!)
+for index, fruit in enumerate(fruits):
+    print(f"Position {index}: {fruit}")
+
+# List comprehension (advanced)
+squares = [x**2 for x in range(5)]
+print(squares)  # [0, 1, 4, 9, 16]</code></pre>
+                
+                <h3>Nested Lists (2D Lists)</h3>
+                <pre><code># Tic-tac-toe board
+board = [
+    ['X', 'O', 'X'],
+    ['O', 'X', 'O'],
+    ['X', 'X', 'O']
+]
+
+# Accessing
+print(board[0][0])  # 'X' (row 0, col 0)
+print(board[1][2])  # 'O' (row 1, col 2)
+
+# Traversing
+for row in board:
+    for cell in row:
+        print(cell, end=' ')
+    print()  # New line
+
+# Output:
+# X O X
+# O X O
+# X X O</code></pre>
+                
+                <h3>Real Example: Grade Calculator</h3>
+                <pre><code>def calculate_grades(scores):
+    """Calculate average and letter grade"""
+    
+    if len(scores) == 0:
+        return "No scores"
+    
+    # Calculate average
+    total = sum(scores)
+    average = total / len(scores)
+    
+    # Determine letter grade
+    if average >= 90:
+        grade = 'A'
+    elif average >= 80:
+        grade = 'B'
+    elif average >= 70:
+        grade = 'C'
+    elif average >= 60:
+        grade = 'D'
+    else:
+        grade = 'F'
+    
+    return f"Average: {average:.1f}, Grade: {grade}"
+
+scores = [85, 92, 78, 90, 88]
+print(calculate_grades(scores))
+# Average: 86.6, Grade: B</code></pre>
+            </div>
+
+            <!-- Tuples -->
+            <div class="section" id="tuples">
+                <h2>8. Tuples - Immutable Lists</h2>
+                
+                <div class="info-box yellow">
+                    <h3 style="margin-top: 0;">🔒 What's the difference?</h3>
+                    <p><strong>List []:</strong> Like a whiteboard - you can erase and rewrite</p>
+                    <p><strong>Tuple ():</strong> Like a printed document - once created, cannot change</p>
+                </div>
+                
+                <h3>Creating Tuples</h3>
+                <pre><code># Using parentheses
+coordinates = (10, 20)
+
+# Multiple values
+person = ("Alice", 25, "New York")
+
+# Single element tuple (note the comma!)
+single = (5,)  # NOT (5) - that's just a number!
+
+# Without parentheses (tuple packing)
+point = 3, 4
+print(type(point))  # &lt;class 'tuple'&gt;
+
+# Empty tuple
+empty = ()</code></pre>
+                
+                <h3>Tuple Assignment (Unpacking)</h3>
+                <pre><code># Unpacking
+coordinates = (10, 20)
+x, y = coordinates
+print(x)  # 10
+print(y)  # 20
+
+# Multiple assignment in one line
+name, age, city = ("Bob", 30, "LA")
+
+# Swapping variables (Python magic!)
+a = 5
+b = 10
+a, b = b, a  # Swap!
+print(a, b)  # 10, 5
+
+# Unpacking with *
+numbers = (1, 2, 3, 4, 5)
+first, *middle, last = numbers
+print(first)   # 1
+print(middle)  # [2, 3, 4]
+print(last)    # 5</code></pre>
+                
+                <h3>Tuples as Return Values</h3>
+                <pre><code>def get_min_max(numbers):
+    """Return both minimum and maximum"""
+    return min(numbers), max(numbers)
+
+nums = [3, 1, 4, 1, 5, 9, 2]
+minimum, maximum = get_min_max(nums)
+print(f"Min: {minimum}, Max: {maximum}")
+# Min: 1, Max: 9
+
+def divide_with_remainder(a, b):
+    """Return quotient and remainder"""
+    quotient = a // b
+    remainder = a % b
+    return quotient, remainder
+
+q, r = divide_with_remainder(17, 5)
+print(f"17 ÷ 5 = {q} remainder {r}")
+# 17 ÷ 5 = 3 remainder 2</code></pre>
+                
+                <h3>Why Use Tuples?</h3>
+                <div class="info-box green">
+                    <p><strong>1. Data Integrity:</strong> Can't accidentally change values</p>
+                    <pre><code># GPS coordinates shouldn't change
+location = (40.7128, -74.0060)  # New York</code></pre>
+                    
+                    <p><strong>2. Performance:</strong> Tuples are faster than lists</p>
+                    
+                    <p><strong>3. Dictionary Keys:</strong> Tuples can be keys, lists cannot</p>
+                    <pre><code>locations = {
+    (40.7128, -74.0060): "New York",
+    (34.0522, -118.2437): "Los Angeles"
+}</code></pre>
+                    
+                    <p><strong>4. Return Multiple Values:</strong> Clean and efficient</p>
+                </div>
+                
+                <h3>List vs Tuple: Quick Reference</h3>
+                <table>
+                    <tr>
+                        <th>Feature</th>
+                        <th>List []</th>
+                        <th>Tuple ()</th>
+                    </tr>
+                    <tr>
+                        <td>Mutable?</td>
+                        <td>✓ Yes</td>
+                        <td>✗ No</td>
+                    </tr>
+                    <tr>
+                        <td>Syntax</td>
+                        <td>[1, 2, 3]</td>
+                        <td>(1, 2, 3)</td>
+                    </tr>
+                    <tr>
+                        <td>Speed</td>
+                        <td>Slower</td>
+                        <td>Faster</td>
+                    </tr>
+                    <tr>
+                        <td>Dict Key?</td>
+                        <td>✗ No</td>
+                        <td>✓ Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Use Case</td>
+                        <td>Changing data</td>
+                        <td>Fixed data</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Dictionaries -->
+            <div class="section" id="dictionaries">
+                <h2>9. Dictionaries - Key-Value Pairs</h2>
+                
+                <div class="info-box yellow">
+                    <h3 style="margin-top: 0;">📖 Real Life Example</h3>
+                    <p>A dictionary is like a <strong>phone book</strong>:</p>
+                    <ul>
+                        <li><strong>Name</strong> (key) → <strong>Phone Number</strong> (value)</li>
+                        <li>You look up by name, not by position</li>
+                        <li>Each name is unique</li>
+                        <li>Fast lookup!</li>
+                    </ul>
+                </div>
+                
+                <h3>Creating Dictionaries</h3>
+                <pre><code># Empty dictionary
+empty = {}
+
+# Student information
+student = {
+    "name": "Alice",
+    "age": 20,
+    "grade": "A",
+    "subjects": ["Math", "Science"]
+}
+
+# Using dict() constructor
+person = dict(name="Bob", age=25)</code></pre>
+                
+                <h3>Accessing Values</h3>
+                <pre><code>student = {
+    "name": "Alice",
+    "age": 20,
+    "grade": "A"
+}
+
+# Using square brackets
+print(student["name"])  # Alice
+
+# Using get() method (SAFER!)
+print(student.get("grade"))     # A
+print(student.get("phone"))     # None (no error!)
+print(student.get("phone", "Not found"))  # Not found
+
+# Check if key exists
+if "name" in student:
+    print("Name:", student["name"])</code></pre>
+                
+                <h3>Adding and Modifying</h3>
+                <pre><code>person = {"name": "Bob", "age": 25}
+
+# Add new key-value pair
+person["city"] = "New York"
+person["email"] = "bob@email.com"
+
+# Modify existing value
+person["age"] = 26
+
+# Update multiple at once
+person.update({"age": 27, "phone": "555-1234"})</code></pre>
+                
+                <h3>Dictionary Methods</h3>
+                <pre><code>student = {
+    "name": "Alice",
+    "age": 20,
+    "grade": "A"
+}
+
+# Get all keys
+print(student.keys())
+# dict_keys(['name', 'age', 'grade'])
+
+# Get all values
+print(student.values())
+# dict_values(['Alice', 20, 'A'])
+
+# Get all key-value pairs
+print(student.items())
+# dict_items([('name', 'Alice'), ('age', 20), ('grade', 'A')])</code></pre>
+                
+                <h3>Looping Through Dictionaries</h3>
+                <pre><code>student = {"name": "Alice", "age": 20, "grade": "A"}
+
+# Loop through keys (default)
+for key in student:
+    print(key)
+
+# Loop through both (BEST!)
+for key, value in student.items():
+    print(f"{key} = {value}")
+# name = Alice
+# age = 20
+# grade = A</code></pre>
+                
+                <h3>Sparse Matrices with Dictionaries</h3>
+                <div class="info-box blue">
+                    <p><strong>Problem:</strong> Store a huge matrix where most values are 0</p>
+                    <p><strong>Solution:</strong> Only store non-zero values!</p>
+                </div>
+                
+                <pre><code># Sparse representation (efficient!)
+sparse = {
+    (0, 2): 3,
+    (1, 1): 4,
+    (2, 0): 5,
+    (2, 3): 6
+}
+
+# Getting values
+print(sparse.get((0, 2), 0))  # 3 (exists)
+print(sparse.get((0, 0), 0))  # 0 (default)
+
+# Iterate through non-zero values
+for (row, col), value in sparse.items():
+    print(f"Position ({row},{col}) = {value}")</code></pre>
+                
+                <h3>Real Example: Word Counter</h3>
+                <pre><code>def count_words(text):
+    """Count frequency of each word"""
+    word_count = {}
+    
+    # Split into words
+    words = text.lower().split()
+    
+    for word in words:
+        # Remove punctuation
+        word = word.strip('.,!?')
+        
+        # Count words
+        if word in word_count:
+            word_count[word] += 1
+        else:
+            word_count[word] = 1
+    
+    return word_count
+
+text = "Hello world. Hello Python. Python is great!"
+result = count_words(text)
+print(result)
+# {'hello': 2, 'world': 1, 'python': 2, 'is': 1, 'great': 1}</code></pre>
+                
+                <h3>Aliasing vs Copying</h3>
+                <pre><code># ALIASING (both point to same dictionary)
+dict1 = {"name": "Alice", "age": 20}
+dict2 = dict1          # NOT a copy!
+
+dict2["age"] = 25
+print(dict1["age"])    # 25 (both changed!)
+
+# SHALLOW COPY (independent dictionaries)
+dict1 = {"name": "Alice", "age": 20}
+dict2 = dict1.copy()   # or dict(dict1)
+
+dict2["age"] = 25
+print(dict1["age"])    # 20 (unchanged!)
+print(dict2["age"])    # 25</code></pre>
+            </div>
+
+            <!-- Practice Problems -->
+            <div class="section" id="practice">
+                <h2>10. Practice Problems</h2>
+                
+                <div class="info-box yellow">
+                    <h3 style="margin-top: 0;">🎯 Challenge Yourself!</h3>
+                    <p>Try solving these problems before looking at the solutions.</p>
+                </div>
+                
+                <h3>Problem 1: Palindrome Checker</h3>
+                <p>Write a function that checks if a string is a palindrome.</p>
+                <pre><code>def is_palindrome(text):
+    """Check if text is palindrome"""
+    cleaned = text.replace(" ", "").lower()
+    return cleaned == cleaned[::-1]
+
+# Test
+print(is_palindrome("racecar"))      # True
+print(is_palindrome("hello"))        # False
+print(is_palindrome("A man a plan a canal Panama"))  # True</code></pre>
+                
+                <h3>Problem 2: Find Duplicates</h3>
+                <p>Find all duplicate values in a list.</p>
+                <pre><code>def find_duplicates(numbers):
+    """Find duplicate numbers"""
+    seen = set()
+    duplicates = set()
+    
+    for num in numbers:
+        if num in seen:
+            duplicates.add(num)
+        seen.add(num)
+    
+    return list(duplicates)
+
+nums = [1, 2, 3, 2, 4, 5, 1, 6]
+print(find_duplicates(nums))  # [1, 2]</code></pre>
+                
+                <h3>Problem 3: Merge Dictionaries</h3>
+                <p>Combine two dictionaries, summing values for common keys.</p>
+                <pre><code>def merge_dicts(dict1, dict2):
+    """Merge two dictionaries"""
+    result = dict1.copy()
+    
+    for key, value in dict2.items():
+        if key in result:
+            result[key] += value
+        else:
+            result[key] = value
+    
+    return result
+
+d1 = {"a": 1, "b": 2, "c": 3}
+d2 = {"b": 3, "c": 4, "d": 5}
+print(merge_dicts(d1, d2))
+# {'a': 1, 'b': 5, 'c': 7, 'd': 5}</code></pre>
+                
+                <h3>Problem 4: Matrix Transpose</h3>
+                <p>Transpose a matrix (swap rows and columns).</p>
+                <pre><code>def transpose(matrix):
+    """Transpose a matrix"""
+    rows = len(matrix)
+    cols = len(matrix[0])
+    
+    result = []
+    for col in range(cols):
+        new_row = []
+        for row in range(rows):
+            new_row.append(matrix[row][col])
+        result.append(new_row)
+    
+    return result
+
+original = [
+    [1, 2, 3],
+    [4, 5, 6]
+]
+
+transposed = transpose(original)
+print(transposed)
+# [[1, 4], [2, 5], [3, 6]]</code></pre>
+            </div>
+
+            <!-- Exam Tips -->
+            <div class="section" id="exam">
+                <h2>11. Exam Preparation Tips</h2>
+                
+                <div class="info-box green">
+                    <h3 style="margin-top: 0;">🎯 Key Concepts to Master</h3>
+                    
+                    <h4>Functions</h4>
+                    <ul>
+                        <li>✓ Function definition and calling</li>
+                        <li>✓ Parameters vs arguments</li>
+                        <li>✓ Return values</li>
+                        <li>✓ Default parameters</li>
+                    </ul>
+                    
+                    <h4>Recursion</h4>
+                    <ul>
+                        <li>✓ Base case (when to stop)</li>
+                        <li>✓ Recursive case (calling itself)</li>
+                        <li>✓ Factorial, Fibonacci</li>
+                        <li>✓ Stack overflow prevention</li>
+                    </ul>
+                    
+                    <h4>Strings</h4>
+                    <ul>
+                        <li>✓ Indexing and slicing</li>
+                        <li>✓ String methods (find, split, join)</li>
+                        <li>✓ Immutability</li>
+                        <li>✓ String traversal</li>
+                    </ul>
+                    
+                    <h4>Lists</h4>
+                    <ul>
+                        <li>✓ Mutable operations</li>
+                        <li>✓ List methods (append, remove, pop)</li>
+                        <li>✓ Slicing and indexing</li>
+                        <li>✓ Nested lists (2D arrays)</li>
+                    </ul>
+                    
+                    <h4>Tuples</h4>
+                    <ul>
+                        <li>✓ Immutability</li>
+                        <li>✓ Tuple packing/unpacking</li>
+                        <li>✓ Multiple return values</li>
+                        <li>✓ When to use vs lists</li>
+                    </ul>
+                    
+                    <h4>Dictionaries</h4>
+                    <ul>
+                        <li>✓ Key-value pairs</li>
+                        <li>✓ Dictionary methods</li>
+                        <li>✓ Looping through dict</li>
+                        <li>✓ Nested dictionaries</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box yellow">
+                    <h3 style="margin-top: 0;">⚡ Quick Review Checklist</h3>
+                    <ul style="list-style: none;">
+                        <li>□ Can you write a function with default parameters?</li>
+                        <li>□ Can you explain when recursion stops?</li>
+                        <li>□ Do you know the difference between int("5") and str(5)?</li>
+                        <li>□ Can you reverse a string using slicing?</li>
+                        <li>□ Do you know when to use list vs tuple?</li>
+                        <li>□ Can you loop through a dictionary using .items()?</li>
+                        <li>□ Do you understand aliasing vs copying?</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box green">
+                    <h3 style="margin-top: 0;">💡 Study Strategies</h3>
+                    <ol>
+                        <li><strong>Practice, Practice, Practice!</strong> - Type out every example yourself. Don't just read!</li>
+                        <li><strong>Understand, Don't Memorize</strong> - Focus on WHY things work, not just HOW.</li>
+                        <li><strong>Debug Your Own Code</strong> - Make mistakes on purpose and learn to fix them.</li>
+                        <li><strong>Teach Someone Else</strong> - Explain concepts to a friend or even a rubber duck!</li>
+                        <li><strong>Use Real Examples</strong> - Apply concepts to problems you care about.</li>
+                    </ol>
+                </div>
+                
+                <div class="info-box red">
+                    <h3 style="margin-top: 0;">⚠️ Common Exam Mistakes to Avoid</h3>
+                    <ul>
+                        <li>❌ Forgetting the colon (:) after function def, if, for, while</li>
+                        <li>❌ Wrong indentation - Python is strict about spaces!</li>
+                        <li>❌ Confusing = (assign) with == (compare)</li>
+                        <li>❌ Modifying list while iterating over it</li>
+                        <li>❌ Forgetting return statement in functions</li>
+                        <li>❌ String immutability - can't change characters directly</li>
+                        <li>❌ Index out of range errors</li>
+                    </ul>
+                </div>
+                
+                <div class="info-box blue">
+                    <h3 style="margin-top: 0;">📚 Before OOPS (Next Topic)</h3>
+                    <p>You should be comfortable with:</p>
+                    <ul>
+                        <li>✓ Creating and using functions</li>
+                        <li>✓ Working with all data types</li>
+                        <li>✓ List and dictionary operations</li>
+                        <li>✓ Understanding scope</li>
+                        <li>✓ Error handling basics</li>
+                    </ul>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; text-align: center; margin-top: 40px;">
+                    <h2 style="color: white; border: none; margin-bottom: 10px;">🎓 You've Got This!</h2>
+                    <p style="font-size: 1.2em;">Practice these concepts daily, and you'll ace your exam!</p>
+                    <p style="margin-top: 20px; opacity: 0.9;">Good luck with OOPS after this! 🚀</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p style="font-size: 1.2em;">🎓 Study hard, code harder!</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Practice every example • Understand don't memorize • You've got this!</p>
+        </footer>
+    </div>
+</body>
+</html>
